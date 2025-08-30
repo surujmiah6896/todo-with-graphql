@@ -65,7 +65,7 @@ const resolvers = {
       Object.assign(todo, patch);
       return todo;
     },
-    deleteTodo: (_, { todoId }, { user }) => {
+    dele teTodo: (_, { todoId }, { user }) => {
       const index = todos.findIndex((t) => t.id === todoId);
       if (index === -1) throw new Error("Not found");
       const todo = todos[index];
