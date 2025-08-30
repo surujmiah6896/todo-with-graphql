@@ -49,14 +49,16 @@ const TodoList: React.FC = () => {
   };
 
   return (
-    <div>
+    <div className="TodoList">
       <input
+        type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="New todo..."
       />
       <button onClick={handleAdd}>Add</button>
 
+     
       <ul>
         {data?.todos.map((todo) => (
           <li key={todo.id}>
