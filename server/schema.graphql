@@ -1,0 +1,32 @@
+enum Role {
+  ADMIN
+  MANAGER
+  USER
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  orgId: ID!
+  roles: [Role!]!
+}
+
+type Todo {
+  id: ID!
+  orgId: ID!
+  title: String!
+  completed: Boolean!
+  createdBy: User!
+}
+
+type Query {
+  me: User!
+  todos(orgId: ID!): [Todo!]!
+}
+
+type Mutation {
+  createTodo(orgId: ID!, title: String!): Todo!
+  updateTodo(todoId: ID!, title: String, completed: Boolean): Todo!
+  deleteTodo(todoId: ID!): Boolean!
+}
