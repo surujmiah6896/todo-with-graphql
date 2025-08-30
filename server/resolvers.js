@@ -36,13 +36,15 @@ const findUser = (id) => users.find((u) => u.id === id);
 const isRole = (user, ...roles) =>
   user && roles.some((r) => user.roles.includes(r));
 
-module.exports = {
+const resolvers = {
   Query: {
     me: (_, __, { user }) => {
       if (!user) throw new Error("Not authenticated");
       return user;
     },
     todos: (_, { orgId }, { user }) => {
+       console.log("Requested orgId:", orgId);
+       console.log("User in context:", user);
       if (!user || user.orgId !== orgId) throw new Error("Forbidden");
       return todos.filter((t) => t.orgId === orgId);
     },
@@ -77,3 +79,5 @@ module.exports = {
     createdBy: (todo) => findUser(todo.createdBy),
   },
 };
+
+export default resolvers;

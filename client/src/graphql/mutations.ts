@@ -1,12 +1,29 @@
 import { gql } from "@apollo/client";
 
+// Queries
+export const GET_TODOS = gql`
+  query GetTodos($orgId: String!) {
+    todos(orgId: $orgId) {
+      id
+      title
+      completed
+      createdBy {
+        id
+        name
+      }
+    }
+  }
+`;
+
+// Mutations
 export const CREATE_TODO = gql`
-  mutation Create($orgId: ID!, $title: String!) {
+  mutation CreateTodo($orgId: ID!, $title: String!) {
     createTodo(orgId: $orgId, title: $title) {
       id
       title
       completed
       createdBy {
+        id
         name
       }
     }
@@ -14,17 +31,18 @@ export const CREATE_TODO = gql`
 `;
 
 export const UPDATE_TODO = gql`
-  mutation Update($todoId: ID!, $title: String, $completed: Boolean) {
-    updateTodo(todoId: $todoId, title: $title, completed: $completed) {
+  mutation UpdateTodo($todoId: ID!, $completed: Boolean!) {
+    updateTodo(todoId: $todoId, completed: $completed) {
       id
-      title
       completed
     }
   }
 `;
 
 export const DELETE_TODO = gql`
-  mutation Delete($todoId: ID!) {
-    deleteTodo(todoId: $todoId)
+  mutation DeleteTodo($todoId: ID!) {
+    deleteTodo(todoId: $todoId) {
+      id
+    }
   }
 `;

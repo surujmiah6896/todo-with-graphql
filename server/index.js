@@ -1,40 +1,37 @@
-const express = require("express");
-const { ApolloServer } = require("apollo-server-express");
-const { readFileSync } = require("fs");
-const cors = require("cors");
-const resolvers = require("./resolvers");
+import express from "express";
+import { ApolloServer } from "@apollo/server";
+import { expressMiddleware } from "@apollo/server/express4";
+import bodyParser from "body-parser";
+import cors from "cors";
+import fs from "fs";
+import resolvers from "./resolvers.js";
 
-const typeDefs = readFileSync("./schema.graphql", "utf8");
+const typeDefs = fs.readFileSync("./schema.graphql", "utf8");
+const app = express();
+const server = new ApolloServer({ typeDefs, resolvers });
 
-async function startServer() {
-  const app = express();
-  app.use(cors());
+await server.start();
 
-  const server = new ApolloServer({
-    typeDefs,
-    resolvers,
-    context: ({ req }) => {
+app.use(cors());
+app.use(bodyParser.json());
+
+app.use(
+  "/graphql",
+  expressMiddleware(server, {
+    context: async ({ req }) => {
       const auth = req.headers.authorization || "";
       const userId = auth.replace("Bearer ", "");
-      const user = ["u1", "u2", "u3"].includes(userId)
-        ? require("./resolvers").__getUser(userId)
-        : null;
-
-      // Make user accessible to resolvers
-      return {
-        user,
-        __getUser: require("./resolvers").__getUser || (() => null),
-      };
+      const users = [
+        { id: "u1", name: "Alice", orgId: "o1", roles: ["ADMIN"] },
+        { id: "u2", name: "Bob", orgId: "o1", roles: ["MANAGER"] },
+        { id: "u3", name: "Carol", orgId: "o1", roles: ["USER"] },
+      ];
+      const user = users.find((u) => u.id === userId) || null;
+      return { user };
     },
-  });
+  })
+);
 
-  await server.start();
-  server.applyMiddleware({ app, path: "/graphql" });
-
-  app.listen(4000, () =>
-    console.log(`🚀 Server ready at http://localhost:4000/graphql`)
-  );
-}
-
-require("./resolvers").__getUser = (id) => users.find((u) => u.id === id);
-startServer();
+app.listen(4000, () =>
+  console.log("Server running at http://localhost:4000/graphql")
+);

@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { useQuery, useMutation } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client/react";
 import { GET_TODOS } from "../graphql/queries";
 import { CREATE_TODO, DELETE_TODO, UPDATE_TODO } from "../graphql/mutations";
-import { Todo } from "../types";
+import type { Todo } from "../src/types";
+
 
 interface TodosData {
   todos: Todo[];
@@ -13,24 +14,23 @@ interface TodosVars {
 }
 
 const TodoList: React.FC = () => {
-  const orgId = "o1"; // fixed for demo
+  const orgId = "o1"; // example organization id
   const { data, loading, error, refetch } = useQuery<TodosData, TodosVars>(
     GET_TODOS,
-    {
-      variables: { orgId },
-    }
+    { variables: { orgId } }
   );
 
   const [createTodo] = useMutation(CREATE_TODO);
-  const [deleteTodo] = useMutation(DELETE_TODO);
   const [updateTodo] = useMutation(UPDATE_TODO);
+  const [deleteTodo] = useMutation(DELETE_TODO);
 
-  const [title, setTitle] = useState<string>("");
+  const [title, setTitle] = useState("");
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
 
   const handleAdd = async () => {
+    if (!title.trim()) return;
     await createTodo({ variables: { orgId, title } });
     setTitle("");
     refetch();
