@@ -58,7 +58,6 @@ const TodoList: React.FC = () => {
       />
       <button onClick={handleAdd}>Add</button>
 
-     
       <ul>
         {data?.todos.map((todo) => (
           <li key={todo.id}>

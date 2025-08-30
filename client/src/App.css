@@ -1,23 +1,25 @@
+body {
+    display: block;
+    margin: 0px;
+}
 #root {
-  max-width: 1280px;
+  /* max-width: 1280px; */
   margin: 0 auto;
-  padding: 2rem;
-
-  /* center children */
+  background-color: rgb(240, 237, 237);
   display: flex;
-  justify-content: center; /* horizontal center */
-  /* align-items: center;     vertical center */
-  min-height: 100vh;       /* make sure it takes full viewport height */
+  justify-content: center; 
+
+  /* align-items: center;     */
+  min-height: 100vh;       
 }
 
 .App {
   width: 50%;
   height: 50vh;
-  background-color: bisque;
+    margin-top: 10%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* justify-content: center; */
 }
 
 .TodoList{
@@ -26,9 +28,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1rem;
+  padding: 1.5rem;
   box-sizing: border-box;
-  /* background-color: aquamarine; */
+  background-color: bisque;
   margin-bottom: 50px;
   border-radius: 4px;
   box-shadow: 1px 8px 8px rgba(0, 0, 0, 0.1);
